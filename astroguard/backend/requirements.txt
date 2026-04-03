@@ -1,0 +1,54 @@
+# ── Web framework ─────────────────────────────────────────────
+fastapi
+uvicorn[standard]
+
+# ── Pydantic (let pip pick compatible version) ────────────────
+pydantic
+pydantic-settings
+
+# ── LangChain / LangGraph ────────────────────────────────────
+langchain
+langchain-groq
+langchain-community
+langchain-core
+langgraph
+
+# ── Vector store & embeddings ────────────────────────────────
+pgvector
+psycopg2-binary
+sqlalchemy
+asyncpg
+sentence-transformers
+
+# ── Hybrid search ────────────────────────────────────────────
+rank-bm25
+
+# ── HTTP & async ─────────────────────────────────────────────
+httpx
+aiohttp
+requests
+
+# ── Cache ────────────────────────────────────────────────────
+redis
+
+# ── Scheduler ────────────────────────────────────────────────
+apscheduler
+
+# ── Data ─────────────────────────────────────────────────────
+numpy
+pandas
+
+# ── WebSocket ────────────────────────────────────────────────
+websockets
+python-socketio
+
+# ── Auth ─────────────────────────────────────────────────────
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+
+# ── Utilities ────────────────────────────────────────────────
+python-dotenv
+structlog
+tenacity
+orjson

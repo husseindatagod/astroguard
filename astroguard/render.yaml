@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: astroguard-api
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: astroguard-db
+          property: connectionString
+      - key: DATABASE_URL_SYNC
+        fromDatabase:
+          name: astroguard-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: astroguard-redis
+          type: redis
+          property: connectionString
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+
+databases:
+  - name: astroguard-db
+    plan: starter
+    databaseName: astroguard
+    postgresMajorVersion: 15
+
+  - name: astroguard-redis
+    plan: starter
+    type: redis
